@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petro Shepetko — ERP-консультант і Solution Architect</title>
+<meta name="description" content="Petro Shepetko — ERP-консультант, Solution Architect і керівник проєктів. Понад 18 років досвіду з Oracle, iDempiere та Odoo, а також розробка застосунків за допомогою ШІ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://pshepetko.github.io/myportfolio/">
+<link rel="alternate" hreflang="de" href="https://pshepetko.github.io/myportfolio/index_de.html">
+<link rel="alternate" hreflang="uk" href="https://pshepetko.github.io/myportfolio/index_uk.html">
+<link rel="alternate" hreflang="x-default" href="https://pshepetko.github.io/myportfolio/">
+<style>
+  :root{
+    --ink:#16233A;
+    --paper:#EFF1EE;
+    --paper-dim:#E3E6E1;
+    --line:#C9CDC5;
+    --signal:#C98A2C;
+    --circuit:#2E7D6B;
+    --text:#1C2430;
+    --text-soft:#5B6472;
+    --white:#FBFBF9;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Source Serif 4', Georgia, serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.mono,nav,.tag,.btn,.chip,.era-label{
+    font-family:'Manrope', sans-serif;
+  }
+  .mono, .meta, .chip, .era-year, .kicker{
+    font-family:'JetBrains Mono', monospace;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,241,238,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{
+    font-weight:600; font-size:15px; letter-spacing:.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{width:8px;height:8px;background:var(--signal);border-radius:50%;display:inline-block;}
+  nav.links{display:flex; gap:26px; font-size:13px;}
+  nav.links a{
+    text-decoration:none; color:var(--text-soft);
+    text-transform:uppercase; letter-spacing:.08em; font-size:11px;
+    transition:color .15s;
+  }
+  nav.links a:hover{color:var(--signal);}
+
+  .lang{display:flex; gap:10px; font:600 12px 'Manrope',sans-serif;}
+  .lang a{text-decoration:none; color:var(--text-soft);}
+  .lang a[aria-current="page"]{color:var(--ink); border-bottom:2px solid var(--signal);}
+
+  /* HERO */
+  .hero{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--circuit); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .kicker::before{content:"";width:22px;height:1px;background:var(--circuit);display:inline-block;}
+  h1{
+    font-size:clamp(34px, 5.4vw, 58px);
+    line-height:1.04; font-weight:600; letter-spacing:-0.01em;
+    margin:0 0 20px; max-width:780px;
+  }
+  h1 em{
+    font-style:normal; color:var(--signal);
+  }
+  .lede{
+    font-size:19px; color:var(--text-soft); max-width:600px; margin:0 0 34px;
+    font-family:'Source Serif 4', serif;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:46px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; font-size:13px; font-weight:600;
+    text-decoration:none; border-radius:var(--radius);
+    letter-spacing:.02em;
+    border:1px solid var(--ink);
+    transition:transform .15s, background .15s, color .15s;
+  }
+  .btn.primary{background:var(--ink); color:var(--white);}
+  .btn.primary:hover{background:var(--signal); border-color:var(--signal); transform:translateY(-1px);}
+  .btn.ghost{background:transparent; color:var(--ink);}
+  .btn.ghost:hover{border-color:var(--signal); color:var(--signal); transform:translateY(-1px);}
+
+  .role-chips{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{
+    font-size:11px; padding:6px 11px; border:1px solid var(--line);
+    border-radius:20px; color:var(--text-soft); background:var(--white);
+  }
+
+  /* CIRCUIT / SIGNATURE ELEMENT */
+  .circuit-section{padding:56px 0 64px; border-bottom:1px solid var(--line); overflow-x:auto;}
+  .circuit-heading{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-soft); margin-bottom:28px;}
+  .circuit-svg-wrap{min-width:760px;}
+  .era-label{font-size:12px; font-weight:600; fill:var(--ink);}
+  .era-year{font-size:10.5px; fill:var(--text-soft);}
+  .era-sub{font-size:10px; fill:var(--text-soft); font-family:'Source Serif 4',serif; font-style:italic;}
+
+  /* SECTIONS */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px;}
+  .section-num{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--signal);}
+  h2{font-size:26px; font-weight:600; margin:0; letter-spacing:-0.01em;}
+  .section-note{color:var(--text-soft); font-size:14px; margin-top:-22px; margin-bottom:32px; max-width:640px;}
+
+  /* GRID CARDS */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .card{background:var(--white); padding:26px;}
+  .card h3{font-size:16px; margin:0 0 10px; font-weight:600;}
+  .card p{font-size:14px; color:var(--text-soft); margin:0; font-family:'Source Serif 4',serif;}
+  .card .meta{display:block; font-size:10.5px; color:var(--circuit); margin-bottom:10px; letter-spacing:.03em;}
+
+  /* PROJECTS */
+  .proj-list{display:flex; flex-direction:column;}
+  .proj{
+    display:grid; grid-template-columns:120px 1fr; gap:24px;
+    padding:22px 0; border-top:1px solid var(--line);
+  }
+  .proj:first-child{border-top:none;}
+  .proj .tag{font-size:11px; color:var(--text-soft); letter-spacing:.04em;}
+  .proj h3{margin:0 0 8px; font-size:17px; font-weight:600;}
+  .proj p{margin:0 0 10px; font-size:14.5px; color:var(--text-soft); max-width:640px;}
+  .proj a.pl{font-size:12.5px; color:var(--circuit); text-decoration:none; border-bottom:1px solid currentColor;}
+  .badge{
+    display:inline-block; font-size:10px; padding:3px 8px; margin-right:6px; margin-top:4px;
+    background:var(--paper-dim); color:var(--text-soft); border-radius:2px; letter-spacing:.03em;
+  }
+  .badge.ai{background:#F3E6D0; color:#7A5417;}
+  .note-honest{
+    font-size:12.5px; color:var(--text-soft); font-style:italic; margin-top:10px;
+    border-left:2px solid var(--signal); padding-left:10px;
+  }
+
+  /* EXPERIENCE TIMELINE (compact) */
+  .exp{padding:16px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:150px 1fr; gap:20px;}
+  .exp:first-child{border-top:none;}
+  .exp .when{font-size:12px; color:var(--signal); font-family:'JetBrains Mono',monospace;}
+  .exp h3{margin:0 0 6px; font-size:15.5px; font-weight:600;}
+  .exp p{margin:0; font-size:14px; color:var(--text-soft);}
+
+  /* LANGS / SKILLS TABLE */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  .bar-row{margin-bottom:16px;}
+  .bar-row .lbl{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
+  .bar-track{height:5px; background:var(--paper-dim); border-radius:3px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--circuit); border-radius:3px;}
+
+  ul.plain{list-style:none; padding:0; margin:0;}
+  ul.plain li{font-size:14px; padding:8px 0; border-top:1px solid var(--line); color:var(--text-soft);}
+  ul.plain li:first-child{border-top:none;}
+  ul.plain li strong{color:var(--text); font-weight:600;}
+
+  /* CONTACT */
+  .contact{background:var(--ink); color:var(--white); border-radius:var(--radius);}
+  .contact .wrap{padding:64px 28px;}
+  .contact h2{color:var(--white);}
+  .contact .lede{color:#B9C0CC;}
+  .contact-grid{display:flex; gap:16px; flex-wrap:wrap; margin-top:28px;}
+  .contact .btn.primary{background:var(--signal); border-color:var(--signal); color:var(--ink);}
+  .contact .btn.primary:hover{background:var(--white); border-color:var(--white);}
+  .contact .btn.ghost{color:var(--white); border-color:#3C4A63;}
+  .contact .btn.ghost:hover{border-color:var(--white);}
+
+  footer{padding:32px 0; text-align:center; font-size:12px; color:var(--text-soft);}
+
+  @media (max-width:640px){
+    .split{grid-template-columns:1fr;}
+    .proj{grid-template-columns:1fr;}
+    .exp{grid-template-columns:1fr;}
+    nav.links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <div class="brand"><span class="dot"></span> Petro Shepetko</div>
+    <nav class="links">
+      <a href="#projekte">Проєкти</a>
+      <a href="#werdegang">Досвід</a>
+      <a href="#kompetenzen">Навички</a>
+      <a href="#kontakt">Контакти</a>
+    </nav>
+    <div class="lang">
+      <a href="./" lang="en" hreflang="en">EN</a>
+      <a href="index_de.html" lang="de" hreflang="de">DE</a>
+      <a href="index_uk.html" lang="uk" hreflang="uk" aria-current="page">UA</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">ERP-консультант · Solution Architect · Керівник проєктів</div>
+    <h1>Від автоматизації банків у 1993<br>до <em>ШІ-застосунків</em> сьогодні.</h1>
+    <p class="lede">Понад 18 років ERP-консалтингу (Oracle E-Business Suite, iDempiere/ADempiere, Odoo), практична Java-розробка, а нині проєктування продуктів зі штучним інтелектом: від вимог до архітектури.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#kontakt">Зв’язатися</a>
+      <a class="btn ghost" href="img/cv/PShepetko_CV2026_DE.pdf" target="_blank" rel="noopener">Резюме (PDF, німецькою)</a>
+    </div>
+    <div class="role-chips">
+      <span class="chip">Oracle EBS</span>
+      <span class="chip">iDempiere / ADempiere</span>
+      <span class="chip">Odoo (самонавчання)</span>
+      <span class="chip">Java · Python</span>
+      <span class="chip">Scrum / Jira</span>
+      <span class="chip">AI-assisted Development</span>
+    </div>
+  </div>
+</section>
+
+<section class="circuit-section">
+  <div class="wrap">
+    <div class="circuit-heading">Кар’єра як шлях сигналу</div>
+    <div class="circuit-svg-wrap">
+      <svg viewBox="0 0 1000 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="90" x2="970" y2="90" stroke="#C9CDC5" stroke-width="1.5"/>
+        <path d="M30 90 L970 90" stroke="#2E7D6B" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.55"/>
+
+        <!-- nodes -->
+        <g>
+          <circle cx="70" cy="90" r="5" fill="#16233A"/>
+          <text x="70" y="66" text-anchor="middle" class="era-label">Bank &amp; Treasury</text>
+          <text x="70" y="52" text-anchor="middle" class="era-year">1993–2000</text>
+          <text x="70" y="112" text-anchor="middle" class="era-sub">Мережі, банківське ПЗ</text>
+        </g>
+        <g>
+          <circle cx="290" cy="90" r="5" fill="#16233A"/>
+          <text x="290" y="66" text-anchor="middle" class="era-label">Oracle EBS</text>
+          <text x="290" y="52" text-anchor="middle" class="era-year">2006–2010</text>
+          <text x="290" y="112" text-anchor="middle" class="era-sub">Фінансові модулі, AIM</text>
+        </g>
+        <g>
+          <circle cx="500" cy="90" r="5" fill="#16233A"/>
+          <text x="500" y="66" text-anchor="middle" class="era-label">ADempiere / WMS</text>
+          <text x="500" y="52" text-anchor="middle" class="era-year">2010–2013</text>
+          <text x="500" y="112" text-anchor="middle" class="era-sub">Кілька країн</text>
+        </g>
+        <g>
+          <circle cx="700" cy="90" r="6" fill="#C98A2C"/>
+          <text x="700" y="66" text-anchor="middle" class="era-label">iDempiere · Керівник</text>
+          <text x="700" y="52" text-anchor="middle" class="era-year">2013–2019</text>
+          <text x="700" y="112" text-anchor="middle" class="era-sub">Scrum, команда з 10</text>
+        </g>
+        <g>
+          <circle cx="900" cy="90" r="6" fill="#C98A2C"/>
+          <text x="900" y="66" text-anchor="middle" class="era-label">Java → ШІ-продукти</text>
+          <text x="900" y="52" text-anchor="middle" class="era-year">2019–досі</text>
+          <text x="900" y="112" text-anchor="middle" class="era-sub">Фриланс, AI-assisted</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="projekte">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2>Проєкти та розробка</h2></div>
+    <p class="section-note">Два напрями: написані вручну Java-плагіни для iDempiere з ERP-практики та нинішні ШІ-продукти, які я проєктую й створюю в тісній співпраці з AI-агентами для програмування.</p>
+
+    <div class="proj-list">
+      <div class="proj">
+        <div class="tag">Java · iDempiere</div>
+        <div>
+          <h3>Transport Management Plugin</h3>
+          <p>ERP-модуль планування перевезень на основі концепцій SAP TMS, самостійно спроєктований і розроблений.</p>
+          <a class="pl" href="https://wiki.idempiere.org/en/Plugin:_TMS" target="_blank" rel="noopener">wiki.idempiere.org/en/Plugin:_TMS →</a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="tag">Java · iDempiere</div>
+        <div>
+          <h3>Cash Planning Report Plugin</h3>
+          <p>Модуль планування ліквідності та прогнозування грошових потоків, самостійно спроєктований і розроблений.</p>
+          <a class="pl" href="https://wiki.idempiere.org/en/Plugin:_CashForecasting" target="_blank" rel="noopener">wiki.idempiere.org/en/Plugin:_CashForecasting →</a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="tag">Java · Blockchain</div>
+        <div>
+          <h3>Hyperledger Fabric Integration Plugin</h3>
+          <p>Підключення блокчейн-функцій (Hyperledger Fabric) до iDempiere ERP Business Suite.</p>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="tag">Java · Інтеграція ШІ</div>
+        <div>
+          <h3>ChatGPT Integration Plugin</h3>
+          <p>Інтеграція функцій на основі ШІ в ERP-систему.</p>
+        <a class="pl" href="https://wiki.idempiere.org/en/Plugin: chatGPT" target="_blank" rel="noopener">wiki.idempiere.org/en/Plugin: chatGPT →</a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="tag">Java · Виробництво</div>
+        <div>
+          <h3>Libero Manufacturing Plugin</h3>
+          <p>Розвиток і вдосконалення наявного виробничого модуля iDempiere.</p>
+          <a class="pl" href="https://wiki.idempiere.org/en/Plugin:_Libero_Manufacturing" target="_blank" rel="noopener">wiki.idempiere.org/en/Plugin:_Libero_Manufacturing →</a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="tag">Python · Самонавчання</div>
+        <div>
+          <h3>Odoo TMS-Plugin</h3>
+          <p>Самостійне вивчення архітектури Odoo ERP; TMS-плагін, створений для демонстрації та навчання.</p>
+          <span class="note-honest">Без комерційного використання й сертифікації: суто навчальний проєкт.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:56px;"><span class="section-num">02</span><h2>Поточні ШІ-проєкти</h2></div>
+    <p class="section-note">Концепція, архітектура та розробка продуктів у тісній співпраці з AI-агентами (Kilocode, VS Code); зараз на етапі концепції та розробки.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="meta">Flutter · AI-assisted</span>
+        <h3>DeuKarten</h3>
+        <p>Застосунок для вивчення німецької з картками на основі ШІ.</p>
+        <span class="badge ai">AI-assisted</span><span class="badge">Flutter/Web</span>
+      </div>
+      <div class="card">
+        <span class="meta">Flutter · Gemini Live API · AI-assisted</span>
+        <h3>Twintalk</h3>
+        <p>Синхронний перекладач на основі Gemini Live Translate API.</p>
+        <span class="badge ai">AI-assisted</span><span class="badge">Flutter/Web</span>
+      </div>
+      <div class="card">
+        <span class="meta">Flutter · MCP · AI-assisted</span>
+        <h3>mcpIO</h3>
+        <p>Робочий простір AI-агентів на основі Model Context Protocol (MCP).</p>
+        <span class="badge ai">AI-assisted</span><span class="badge">Flutter/Web</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="werdegang">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">03</span><h2>Досвід роботи</h2></div>
+
+    <div class="exp">
+      <div class="when">03.2019 – досі</div>
+      <div>
+        <h3>Фриланс, самозайнятість</h3>
+        <p>ERP-консалтинг і впровадження. Самостійна розробка кількох open-source плагінів для iDempiere та нинішні ШІ-продукти (див.&nbsp;вище).</p>
+      </div>
+    </div>
+    <div class="exp">
+      <div class="when">02.2018 – 02.2019</div>
+      <div>
+        <h3>StabilisOne Ltd, Польща — системний IT-аналітик</h3>
+        <p>Локалізація та впровадження open-source ERP-системи iDempiere в Польщі.</p>
+      </div>
+    </div>
+    <div class="exp">
+      <div class="when">11.2013 – 10.2017</div>
+      <div>
+        <h3>U Palicha, Росія — керівник проєкту</h3>
+        <p>Впровадження ERP-системи iDempiere; керівництво командою з 10 консультантів за Scrum з Jira Cloud.</p>
+      </div>
+    </div>
+    <div class="exp">
+      <div class="when">03.2010 – 10.2013</div>
+      <div>
+        <h3>FINA LTD — керівник ERP-проєктів</h3>
+        <p>Впровадження ADempiere ERP Business Suite в Україні, Росії, Грузії, Казахстані та Узбекистані.</p>
+      </div>
+    </div>
+    <div class="exp">
+      <div class="when">2006 – 2010</div>
+      <div>
+        <h3>Партнери Oracle (Exorigo, Infovide-Matrix, Softline) — ERP/WMS-консультант</h3>
+        <p>Впровадження Oracle E-Business Suite і WMS Gold Stock у Польщі та Україні.</p>
+      </div>
+    </div>
+    <div class="exp">
+      <div class="when">1993 – 2006</div>
+      <div>
+        <h3>IT-менеджмент та автоматизація</h3>
+        <p>Попередні місця роботи: банк «Україна», Державне казначейство України, концерн «Стоїк», Business Link: адміністрування мереж і впровадження бухгалтерських систем.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kompetenzen">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">04</span><h2>Навички</h2></div>
+    <div class="split">
+      <div>
+        <ul class="plain">
+          <li><strong>Впровадження ERP (практика):</strong> Oracle E-Business Suite, iDempiere/ADempiere, Odoo (самонавчання)</li>
+          <li><strong>SAP:</strong> теоретичні знання (Udemy, S/4HANA TM), без практичного досвіду роботи</li>
+          <li><strong>Керівництво проєктами:</strong> Scrum/Agile, Jira Cloud, команди до 10 осіб</li>
+          <li><strong>Програмування (вручну):</strong> Java, Python, SQL (PL/SQL)</li>
+          <li><strong>Розробка за допомогою ШІ:</strong> Flutter/Dart, Kilocode, VS Code</li>
+          <li><strong>Бази даних:</strong> Oracle, MS SQL Server, PostgreSQL, MySQL</li>
+        </ul>
+      </div>
+      <div>
+        <div class="bar-row">
+          <div class="lbl"><span>Українська / російська</span><span class="mono">Рідні</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span>Англійська</span><span class="mono">Intermediate</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span>Польська</span><span class="mono">Intermediate</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span>Німецька</span><span class="mono">B1 · готуюся до B2</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:48%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" style="border-bottom:none; padding-bottom:80px;">
+  <div class="wrap">
+    <div class="contact">
+      <div class="wrap">
+        <div class="section-head"><span class="section-num" style="color:#C98A2C;">05</span><h2>Контакти</h2></div>
+        <p class="lede">Відкритий до ERP-консалтингу, керівництва проєктами та AI-assisted розробки: у Німеччині та віддалено.</p>
+        <div class="contact-grid">
+          <a class="btn primary" href="mailto:pshepetko@gmail.com">pshepetko@gmail.com</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/pshepetko/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://calendly.com/pshepetko/mymeeting" target="_blank" rel="noopener">Записатися на зустріч</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Petro Shepetko — Оновлено: грудень 2026
+</footer>
+
+</body>
+</html>
